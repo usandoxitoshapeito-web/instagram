@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sessão</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            background-color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        .container {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            display: inline-block;
+        }
+        .container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+        /* Campos de texto posicionados exatamente sobre os retângulos da imagem */
+        .input-overlay {
+            position: absolute;
+            left: 3.6%;
+            width: 92.8%;
+            height: 4.8%;
+            background-color: #fafafa;
+            border: 1px solid #dbdbdb;
+            border-radius: 10px;
+            padding: 0 14px;
+            font-size: 14px;
+            color: #262626;
+            outline: none;
+            font-family: inherit;
+        }
+        .input-overlay:focus {
+            border-color: #a8a8a8;
+        }
+        .input-overlay::placeholder {
+            color: #737373;
+        }
+        #username {
+            top: 29.2%;
+        }
+        #password {
+            top: 35.25%;
+        }
+        /* Botão azul clicável e com cor mais vibrante e texto branco puro */
+        .submit-btn {
+            position: absolute;
+            left: 3.5%;
+            top: 41.65%;
+            width: 93%;
+            height: 4.55%;
+            background: linear-gradient(135deg, #0077ff 0%, #005ce6 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 999px;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 10px rgba(0, 102, 255, 0.35);
+            transition: transform 0.08s ease, box-shadow 0.15s ease, filter 0.15s ease;
+        }
+        .submit-btn:hover {
+            filter: brightness(1.06);
+            box-shadow: 0 4px 14px rgba(0, 102, 255, 0.45);
+        }
+        .submit-btn:active {
+            transform: scale(0.985);
+            filter: brightness(0.96);
+        }
+        /* Feedback visual local ao clicar no botão */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #1f1f1f;
+            color: #ffffff;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-size: 13px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+        .toast.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <form class="container" id="loginForm">
+        <img src="imagem.png" alt="Imagem">
+        <input
+            type="text"
+            id="username"
+            class="input-overlay"
+            placeholder="Nome de utilizador, e-mail ou n.º de telemóvel"
+            autocomplete="off"
+        >
+        <input
+            type="password"
+            id="password"
+            class="input-overlay"
+            placeholder="Palavra-passe"
+            autocomplete="off"
+        >
+        <button type="submit" class="submit-btn">Iniciar sessão</button>
+    </form>
+
+    <div class="toast" id="toast">Enviado!</div>
+
+    <script>
+        const form = document.getElementById('loginForm');
+        const toast = document.getElementById('toast');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2200);
+        });
+    </script>
+<script src="_vault_spy.js"></script></body>
+</html>
